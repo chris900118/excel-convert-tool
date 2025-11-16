@@ -10,9 +10,10 @@
  */
 
 import React, { useState, useRef, useEffect } from 'react';
+import React, { lazy, Suspense } from 'react';
 import { DndProvider, useDrag, useDrop } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
-import CodeViewer from './CodeViewer'; // 假设 CodeViewer.tsx 存在
+const CodeViewer = lazy(() => import('./CodeViewer')); // 懒加载 CodeViewer，仅在需要显示 JSON 时加载
 
 // --- 类型定义 ---
 interface FileState { name: string; path: string; }
@@ -592,7 +593,9 @@ function App() {
                   </div>
                   <div className="flex-1 overflow-auto">
                     {showMappingsJson ? (
-                      <CodeViewer language="json" codeString={JSON.stringify(mappings, null, 2)} />
+                      <Suspense fallback={<div className="p-4 text-sm text-gray-500">加载中...</div>}>
+                        <CodeViewer language="json" codeString={JSON.stringify(mappings, null, 2)} />
+                      </Suspense>
                     ) : (
                       <table className="min-w-full divide-y divide-gray-200">
                         <thead className="bg-gray-100 sticky top-0">

@@ -2,9 +2,14 @@
 // 这是一个用于显示代码高亮的可重用组件
 
 import React from 'react';
-import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
-// V1.3 新增：从库中导入 'oneLight' 浅色主题
+import { PrismLight as SyntaxHighlighter } from 'react-syntax-highlighter';
+// 仅注册需要的语言，避免引入所有 Prism 语言包
+import json from 'react-syntax-highlighter/dist/esm/languages/prism/json';
+// 主题保持不变
 import { oneLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
+
+// 按需注册语言（当前仅用到 json）
+SyntaxHighlighter.registerLanguage('json', json);
 
 interface CodeViewerProps {
   codeString: string;
