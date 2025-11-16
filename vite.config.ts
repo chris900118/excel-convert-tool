@@ -24,4 +24,25 @@ export default defineConfig({
         : {},
     }),
   ],
+  // 生产环境构建优化
+  build: {
+    // 启用压缩 (使用 esbuild，更快且无需额外依赖)
+    minify: 'esbuild',
+    // 减小 chunk 大小警告阈值
+    chunkSizeWarningLimit: 1000,
+    // 启用 rollup 优化
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          // 将大型依赖分离到单独的 chunk
+          'react-vendor': ['react', 'react-dom'],
+          'arco-vendor': ['@arco-design/web-react'],
+        },
+      },
+    },
+  },
+  // esbuild 优化选项
+  esbuild: {
+    drop: ['console', 'debugger'], // 生产环境移除 console 和 debugger
+  },
 })

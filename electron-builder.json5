@@ -18,6 +18,11 @@
     "dist-electron/**/*"
   ],
   
+  // 文件大小优化配置
+  "asar": true, // 使用 asar 压缩文件，减小体积
+  "compression": "maximum", // 最大压缩
+  "removePackageScripts": true, // 移除 package.json 中的 scripts，减小体积
+  
   // Windows (exe) 的具体配置
   "win": {
     // 您放在 public 文件夹下的图标
@@ -40,11 +45,12 @@
     ]
   },
   
-  // NSIS 安装包配置 (可选，如果您也想要安装版)
-  "nsis": {
-    "oneClick": false, // 不是一键安装
-    "allowToChangeInstallationDirectory": true, // 允许用户选择安装路径
-    "perMachine": true // 为机器上所有用户安装
-  }
+  // NSIS 安装包配置 (已移除，仅保留 portable 版本以减小体积)
+  // 如果需要安装版，取消下面的注释
+  // "nsis": {
+  //   "oneClick": false,
+  //   "allowToChangeInstallationDirectory": true,
+  //   "perMachine": true
+  // }
 }
 
