@@ -10,16 +10,16 @@ If you want to upload a local project to GitHub and create a new project, follow
 
 1. 访问 [GitHub](https://github.com) 并登录
 2. 点击右上角的 "+" 按钮，选择 "New repository"
-3. 填写仓库名称（例如：document-formatter）
+3. 填写仓库名称（例如：your-project-name）
 4. 选择公开或私有
 5. 不要勾选 "Initialize this repository with a README"（如果您已有本地项目）
 6. 点击 "Create repository"
 
 ### 2. 初始化本地 Git 仓库 / Initialize Local Git Repository
 
-在您的本地项目目录中打开命令行（例如：D:\dve\document-formatter）：
+在您的本地项目目录中打开命令行（例如：D:\dve\your-project-name）：
 
-Open a command line in your local project directory (e.g., D:\dve\document-formatter):
+Open a command line in your local project directory (e.g., D:\dve\your-project-name):
 
 ```bash
 # 初始化 Git 仓库 / Initialize Git repository
@@ -32,7 +32,7 @@ git add .
 git commit -m "Initial commit"
 
 # 添加远程仓库 / Add remote repository
-git remote add origin https://github.com/YOUR_USERNAME/document-formatter.git
+git remote add origin https://github.com/YOUR_USERNAME/your-project-name.git
 
 # 推送代码 / Push code
 git branch -M main
